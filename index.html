@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="UniAttend development roadmap and progress tracker.">
+  <title>UniAttend — Development Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="UniAttend roadmap home">
+        <span class="brand-mark">U</span>
+        <span><strong>UniAttend</strong><small>DEVELOPMENT TRACKER</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+      <button class="nav-link" data-view="roadmap"><span class="nav-icon">☷</span> Full roadmap</button>
+      <button class="nav-link" data-view="testing"><span class="nav-icon">✓</span> Testing checklist</button>
+      <div class="side-label side-label-spaced">MILESTONES</div>
+      <nav id="milestone-nav" class="milestone-nav" aria-label="Roadmap milestones"></nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="live-dot"></span><span><strong>Saved locally</strong><small>Your progress stays in this browser.</small></span></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Backup & settings</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="save-indicator"><span class="live-dot"></span> Auto-saved</span>
+          <button class="icon-button" id="quick-export" title="Export progress" aria-label="Export progress">↥</button>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-content">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR PROJECT AT A GLANCE</div><h1>Development overview</h1><p>One roadmap. Every task. A clear path to the UniAttend release.</p></div>
+          <div class="heading-date" id="today-label"></div>
+        </div>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="hero-dot"></span> OFFICIAL PROJECT ROADMAP</div>
+            <h2>Build it right.<br><em>Track every step.</em></h2>
+            <p>Follow the development stages, keep track of implementation work, and verify every feature before it moves forward.</p>
+            <button class="primary-button" data-action="open-roadmap">Continue roadmap <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="orbit-core"><span>U</span></div>
+            <div class="orbit-tag tag-top">PLAN</div><div class="orbit-tag tag-right">BUILD</div><div class="orbit-tag tag-bottom">TEST</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="stats-grid"></section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow">PROJECT PROGRESS</div><h2>Overall completion</h2></div><span class="muted" id="overall-fraction">0 of 0 tasks</span></div>
+          <div class="progress-panel">
+            <div class="progress-top"><div><strong id="overall-percent">0%</strong><span> of the roadmap completed</span></div><span class="progress-status" id="overall-status">Not started</span></div>
+            <div class="progress-track"><div class="progress-fill" id="overall-bar"></div></div>
+            <div class="progress-foot"><span>Start</span><span>Milestone 10 · Production</span></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow">YOUR NEXT STEPS</div><h2>Milestone journey</h2></div><button class="text-button" data-action="open-roadmap">View all milestones <span>→</span></button></div>
+          <div class="milestone-cards" id="milestone-cards"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script src="js/roadmap.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
